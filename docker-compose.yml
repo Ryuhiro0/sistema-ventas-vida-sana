@@ -1,0 +1,15 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: ventas-db
+    environment:
+      POSTGRES_DB: ventas
+      POSTGRES_USER: ventas
+      POSTGRES_PASSWORD: ventas123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ventas-data:/var/lib/postgresql/data
+volumes:
+  ventas-data:
