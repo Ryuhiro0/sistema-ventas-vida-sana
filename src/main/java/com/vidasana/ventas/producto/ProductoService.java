@@ -35,7 +35,9 @@ public class ProductoService {
         }
         Producto p = new Producto(nombre);
         p.setFotoUrl(req.fotoUrl());
-        return ProductoResponse.de(repo.save(p));
+        Producto guardado = repo.save(p);
+        repo.crearInventario(guardado.getId());
+        return ProductoResponse.de(guardado);
     }
 
     @Transactional
