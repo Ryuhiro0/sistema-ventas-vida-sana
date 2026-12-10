@@ -1,12 +1,17 @@
 package com.vidasana.ventas.config;
 
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.time.LocalDateTime;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
@@ -18,12 +23,37 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/login").permitAll()
-                .requestMatchers("/api/auth/yo").authenticated()
-                // TEMPORAL: el resto sigue abierto hasta la parte 3
-                .anyRequest().permitAll())
-            .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));
+                .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/sedes/**").authenticated()
+                .requestMatchers("/api/productos/**", "/api/sedes/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .oauth2ResourceServer(oauth -> oauth
+                .jwt(jwt -> jwt.jwtAuthenticationConverter(convertidorRoles()))
+                .authenticationEntryPoint((req, res, ex) ->
+                        escribirError(res, 401, "Debe iniciar sesión o su sesión expiró")))
+            .exceptionHandling(e -> e
+                .authenticationEntryPoint((req, res, ex) ->
+                        escribirError(res, 401, "Debe iniciar sesión o su sesión expiró"))
+                .accessDeniedHandler((req, res, ex) ->
+                        escribirError(res, 403, "No tiene permiso para realizar esta acción")));
         return http.build();
+    }
+
+    private JwtAuthenticationConverter convertidorRoles() {
+        JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
+        roles.setAuthoritiesClaimName("rol");
+        roles.setAuthorityPrefix("ROLE_");
+        JwtAuthenticationConverter convertidor = new JwtAuthenticationConverter();
+        convertidor.setJwtGrantedAuthoritiesConverter(roles);
+        return convertidor;
+    }
+
+    private void escribirError(HttpServletResponse res, int status, String mensaje) throws IOException {
+        res.setStatus(status);
+        res.setContentType("application/json;charset=UTF-8");
+        res.getWriter().write("{\"status\":" + status
+                + ",\"mensaje\":\"" + mensaje
+                + "\",\"errores\":{},\"fecha\":\"" + LocalDateTime.now() + "\"}");
     }
 
     @Bean
