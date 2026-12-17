@@ -2,6 +2,7 @@ package com.vidasana.ventas.inventario;
 
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -33,4 +34,24 @@ public interface InventarioRepository extends JpaRepository<Inventario, Inventar
             ORDER BY p.nombre
             """)
     List<Inventario> bajoStockPorSede(@Param("sedeId") Long sedeId);
+
+    @Modifying(clearAutomatically = true)
+    @Query(value = """
+            UPDATE inventario
+            SET cantidad = cantidad + :delta
+            WHERE sede_id = :sedeId AND producto_id = :productoId AND cantidad + :delta >= 0
+            """, nativeQuery = true)
+    int ajustarCantidad(@Param("sedeId") Long sedeId,
+                        @Param("productoId") Long productoId,
+                        @Param("delta") int delta);
+
+    @Modifying(clearAutomatically = true)
+    @Query(value = """
+            UPDATE inventario
+            SET stock_minimo = :minimo
+            WHERE sede_id = :sedeId AND producto_id = :productoId
+            """, nativeQuery = true)
+    int cambiarStockMinimo(@Param("sedeId") Long sedeId,
+                           @Param("productoId") Long productoId,
+                           @Param("minimo") int minimo);
 }
