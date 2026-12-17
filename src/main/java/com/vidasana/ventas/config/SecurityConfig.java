@@ -25,7 +25,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/sedes/**").authenticated()
-                .requestMatchers("/api/productos/**", "/api/sedes/**").hasRole("ADMIN")
+                .requestMatchers("/api/productos/**", "/api/sedes/**", "/api/usuarios/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth
                 .jwt(jwt -> jwt.jwtAuthenticationConverter(convertidorRoles()))
