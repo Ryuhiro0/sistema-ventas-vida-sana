@@ -35,7 +35,7 @@ public interface InventarioRepository extends JpaRepository<Inventario, Inventar
             """)
     List<Inventario> bajoStockPorSede(@Param("sedeId") Long sedeId);
 
-    @Modifying(clearAutomatically = true)
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query(value = """
             UPDATE inventario
             SET cantidad = cantidad + :delta
@@ -45,7 +45,7 @@ public interface InventarioRepository extends JpaRepository<Inventario, Inventar
                         @Param("productoId") Long productoId,
                         @Param("delta") int delta);
 
-    @Modifying(clearAutomatically = true)
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query(value = """
             UPDATE inventario
             SET stock_minimo = :minimo
