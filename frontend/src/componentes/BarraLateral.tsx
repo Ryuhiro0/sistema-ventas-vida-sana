@@ -1,10 +1,11 @@
 import { NavLink } from 'react-router-dom'
 import {
   House, MapPin, Package, Truck, Users, ChartColumn, Percent,
-  FileText, Wallet, Boxes, Receipt, Landmark, Upload,
+  FileText, Wallet, Boxes, Receipt, Landmark, Upload, LogOut,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Logo from './Logo'
+import { usarSesion } from '../sesion/contexto'
 
 export type Panel = 'admin' | 'supervisor' | 'secretario'
 
@@ -44,15 +45,18 @@ const menus: Record<Panel, ItemMenu[]> = {
   ],
 }
 
+const nombresRol = { ADMIN: 'Administrador', SUPERVISOR: 'Supervisor', SECRETARIO: 'Secretario' }
+
 export default function BarraLateral({ panel }: { panel: Panel }) {
+  const { sesion, salir } = usarSesion()
+  const iniciales = (sesion?.nombre ?? '?').split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase()
+
   return (
     <aside className="barra-lateral" aria-label="Menú principal">
       <div className="barra-lateral__logo"><Logo /></div>
       <span className="barra-lateral__seccion">Menú</span>
       <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {menus[panel].map((item) => (
-          // NavLink le pone la clase "active" al ítem de la página en la que estás.
-          // "end" evita que Inicio quede marcado en todas las páginas.
           <NavLink key={item.ruta} to={item.ruta} end className="menu-item">
             <item.icono size={20} strokeWidth={1.9} />
             {item.texto}
@@ -61,8 +65,15 @@ export default function BarraLateral({ panel }: { panel: Panel }) {
         ))}
       </nav>
       <div className="barra-lateral__usuario">
-        <span className="avatar">AD</span>
-        <strong>Administrador</strong>
+        <span className="avatar">{iniciales}</span>
+        <span style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
+          <strong>{sesion?.nombre}</strong>
+          <span style={{ fontSize: 12, color: 'var(--color-texto-suave)' }}>{sesion && nombresRol[sesion.rol]}</span>
+        </span>
+        <button type="button" onClick={salir} aria-label="Cerrar sesión" title="Cerrar sesión"
+          style={{ border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--color-texto-suave)', padding: 6 }}>
+          <LogOut size={18} />
+        </button>
       </div>
     </aside>
   )

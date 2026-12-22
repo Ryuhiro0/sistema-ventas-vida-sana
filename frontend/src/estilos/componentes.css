@@ -70,3 +70,16 @@
 .tarjeta--oscura .indicador__etiqueta,
 .tarjeta--oscura .indicador__pie { color: #B4C4B9; }
 .tarjeta--oscura .indicador__valor { color: var(--color-marca); }
+
+/* ---------- Campos de formulario ---------- */
+.campo { display: flex; flex-direction: column; gap: 7px; }
+.campo label { font-size: 13px; font-weight: 600; color: var(--color-texto); }
+.campo input, .campo select, .campo textarea {
+  height: 44px; width: 100%; padding: 0 14px;
+  border: 1px solid #DDE3D9; border-radius: var(--radio-md);
+  background: var(--color-superficie); color: var(--color-tinta);
+  font: inherit; font-size: 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--color-marca-texto); box-shadow: var(--anillo-foco); }
+.aviso-error { background: var(--color-error-suave); color: var(--color-error-texto); border-radius: var(--radio-md); padding: 12px 14px; font-size: 14px; font-weight: 600; }

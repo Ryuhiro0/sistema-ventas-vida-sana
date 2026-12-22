@@ -2,6 +2,7 @@
 @import './estilos/tokens.css';
 @import './estilos/componentes.css';
 @import './estilos/plantilla.css';
+@import './estilos/inicio-sesion.css';
 
 * {
   box-sizing: border-box;

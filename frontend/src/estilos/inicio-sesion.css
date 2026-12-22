@@ -1,0 +1,20 @@
+.login { min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--color-superficie); }
+.login__formulario { flex: 1 1 520px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 40px clamp(28px, 6vw, 96px); }
+.login__caja { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
+.login__titulo { font-size: 36px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.login__texto { font-size: 15px; line-height: 1.55; color: var(--color-texto-suave); }
+.login__clave { position: relative; }
+.login__clave input { padding-right: 46px; }
+.login__ver { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--color-texto-suave); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.login__pie { font-size: 13px; color: var(--color-texto-tenue); }
+.login__panel {
+  flex: 1.15 1 560px; min-height: 520px; margin: 16px; border-radius: 32px;
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(32px, 4vw, 64px);
+  background: radial-gradient(90% 80% at 80% 10%, #DDF0C9 0%, rgba(221, 240, 201, 0) 60%), var(--color-marca-suave);
+}
+.login__manzana { position: absolute; right: -6%; top: -4%; width: 66%; max-width: 560px; fill: none; stroke: var(--color-marca); stroke-width: .5; stroke-linecap: round; }
+.login__frase { position: relative; max-width: 470px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -.035em; }
+.login__sedes { position: relative; list-style: none; margin: 20px 0 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.login__sedes li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: var(--radio-md); background: var(--color-superficie); font-size: 13px; font-weight: 600; }
+.login__sedes b { padding: 3px 7px; border-radius: 7px; background: var(--color-tinta); color: #B5E38A; font-size: 11px; letter-spacing: .06em; }
