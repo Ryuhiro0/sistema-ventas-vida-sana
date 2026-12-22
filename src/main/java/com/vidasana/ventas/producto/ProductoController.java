@@ -41,4 +41,10 @@ public class ProductoController {
     public void desactivar(@PathVariable Long id) {
         service.desactivar(id);
     }
+    
+    @PatchMapping("/{id}/activar")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void activar(@PathVariable Long id) {
+        service.activar(id);
+    }
 }

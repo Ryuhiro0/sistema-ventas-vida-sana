@@ -56,7 +56,12 @@ public class ProductoService {
     public void desactivar(Long id) {
         buscar(id).setActivo(false);
     }
-
+    
+    @Transactional
+    public void activar(Long id) {
+        buscar(id).setActivo(true);
+    }
+    
     private Producto buscar(Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado"));
