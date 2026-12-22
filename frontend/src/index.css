@@ -1,5 +1,6 @@
 /* Estilos generales que aplican a toda la aplicación */
 @import './estilos/tokens.css';
+@import './estilos/componentes.css';
 
 * {
   box-sizing: border-box;
