@@ -62,6 +62,17 @@ public class ProductoService {
         buscar(id).setActivo(true);
     }
     
+    @Transactional
+    public void eliminar(Long id) {
+        Producto p = buscar(id);
+        if (repo.estaEnUso(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Este producto ya tiene movimientos o pedidos. Desactívalo en vez de eliminarlo.");
+        }
+        repo.borrarInventario(id);   // primero sus filas de inventario (una por sede)
+        repo.delete(p);              // luego el producto
+    }
+    
     private Producto buscar(Long id) {
         return repo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado"));

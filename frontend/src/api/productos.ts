@@ -30,6 +30,10 @@ export async function actualizarProducto(id: number, datos: DatosProducto) {
 }
 
 export async function desactivarProducto(id: number) {
+  await cliente.patch(`/productos/${id}/desactivar`)
+}
+
+export async function eliminarProducto(id: number) {
   await cliente.delete(`/productos/${id}`)
 }
 

@@ -36,10 +36,16 @@ public class ProductoController {
         return service.actualizar(id, req);
     }
 
-    @DeleteMapping("/{id}")
+    @PatchMapping("/{id}/desactivar")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void desactivar(@PathVariable Long id) {
         service.desactivar(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Long id) {
+        service.eliminar(id);
     }
     
     @PatchMapping("/{id}/activar")
