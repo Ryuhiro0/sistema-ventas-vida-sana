@@ -1,0 +1,35 @@
+/* ---------- Estructura general ---------- */
+.app { display: flex; min-height: 100vh; }
+.principal { flex: 1; min-width: 0; padding: 30px 40px 56px; display: flex; flex-direction: column; gap: 24px; }
+
+/* ---------- Menú lateral ---------- */
+.barra-lateral {
+  width: 248px; flex: none;
+  position: sticky; top: 0; height: 100vh;
+  background: var(--color-superficie);
+  border-right: 1px solid #ECEFE9;
+  padding: 24px 16px 20px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.barra-lateral__logo { padding: 2px 10px 20px; }
+.barra-lateral__seccion { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--color-texto-tenue); padding: 14px 12px 6px; }
+.menu-item {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--radio-md);
+  color: #4A5850; text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.menu-item svg { color: var(--color-texto-tenue); }
+.menu-item:hover { background: var(--color-fondo); color: var(--color-tinta); }
+.menu-item.active { background: var(--color-marca-suave); color: var(--color-tinta); font-weight: 700; }
+.menu-item.active svg { color: #4E9A2A; }
+.menu-item.active::before { content: ""; position: absolute; left: -16px; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; background: var(--color-marca); }
+.menu-item__contador { margin-left: auto; background: var(--color-marca); color: var(--color-tinta); border-radius: var(--radio-pildora); padding: 1px 8px; font-size: 11px; font-weight: 800; }
+.barra-lateral__usuario { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 10px 0; border-top: 1px solid var(--color-linea); font-size: 14px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--color-marca-suave); color: var(--color-exito); font-weight: 800; font-size: 13px; }
+
+/* ---------- Barra superior ---------- */
+.barra-superior { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.barra-superior__miga { font-size: 13px; font-weight: 600; color: var(--color-texto-suave); margin-bottom: 6px; }
+.barra-superior__titulo { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.barra-superior__acciones { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

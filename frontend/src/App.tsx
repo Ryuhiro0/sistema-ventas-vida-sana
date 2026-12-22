@@ -1,29 +1,27 @@
-import Boton from './componentes/Boton'
-import Etiqueta from './componentes/Etiqueta'
-import Indicador from './componentes/Indicador'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import PlantillaApp from './plantillas/PlantillaApp'
+import InicioAdmin from './paginas/admin/Inicio'
+import PaginaPendiente from './paginas/PaginaPendiente'
 
 function App() {
   return (
-    <div style={{ padding: 40, display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
-        <Indicador oscuro etiqueta="Ventas del mes" valor="$ 47.250.000" pie="350 productos" />
-        <Indicador etiqueta="Recaudo" valor="$ 38.640.000" pie="Cartera cobrada" />
-        <Indicador etiqueta="Devoluciones" valor="14" pie="9 NR y 5 NRP" />
-      </div>
-      <div style={{ display: 'flex', gap: 10 }}>
-        <Boton variante="principal">+ Nuevo contrato</Boton>
-        <Boton variante="oscuro">Guardar</Boton>
-        <Boton>Exportar Excel</Boton>
-        <Boton variante="peligro" pequeno>Rechazar</Boton>
-      </div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <Etiqueta tipo="exito" texto="Activo" />
-        <Etiqueta tipo="info" texto="Aprobado" />
-        <Etiqueta tipo="error" texto="NR" />
-        <Etiqueta tipo="aviso" texto="Pendiente" />
-        <Etiqueta texto="Cancelado" />
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Por ahora "/" lleva al admin; cuando hagamos el login, redirigirá según el rol */}
+        <Route path="/" element={<Navigate to="/admin" replace />} />
+
+        {/* Todas las rutas /admin/... usan la plantilla con el menú del administrador */}
+        <Route path="/admin" element={<PlantillaApp panel="admin" />}>
+          <Route index element={<InicioAdmin />} />
+          <Route path="sedes" element={<PaginaPendiente titulo="Sedes" />} />
+          <Route path="productos" element={<PaginaPendiente titulo="Productos" />} />
+          <Route path="pedidos" element={<PaginaPendiente titulo="Pedidos" />} />
+          <Route path="usuarios" element={<PaginaPendiente titulo="Usuarios" />} />
+          <Route path="productividad" element={<PaginaPendiente titulo="Productividad" />} />
+          <Route path="comisiones" element={<PaginaPendiente titulo="Comisiones" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
