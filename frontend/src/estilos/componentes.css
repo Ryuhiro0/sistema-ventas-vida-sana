@@ -83,3 +83,32 @@
 }
 .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--color-marca-texto); box-shadow: var(--anillo-foco); }
 .aviso-error { background: var(--color-error-suave); color: var(--color-error-texto); border-radius: var(--radio-md); padding: 12px 14px; font-size: 14px; font-weight: 600; }
+
+/* ---------- Ventana emergente (modal) ---------- */
+.modal__fondo { position: fixed; inset: 0; z-index: 50; background: rgba(20, 35, 26, .45); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { width: 100%; max-width: 480px; background: var(--color-superficie); border-radius: var(--radio-lg); padding: 24px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 24px 64px -16px rgba(20, 35, 26, .35); }
+.modal__cabecera { display: flex; justify-content: space-between; align-items: center; }
+.modal__cabecera h2 { font-size: 18px; font-weight: 800; }
+.modal__cerrar { width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; color: var(--color-texto-suave); display: inline-flex; align-items: center; justify-content: center; }
+.modal__cerrar:hover { background: var(--color-fondo); }
+
+/* ---------- Formularios ---------- */
+.formulario { display: flex; flex-direction: column; gap: 16px; }
+.formulario__acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.ayuda { font-size: 12.5px; color: var(--color-texto-suave); }
+
+/* ---------- Buscador y selector segmentado ---------- */
+.buscador { height: 42px; width: 280px; max-width: 100%; padding: 0 14px; border: 1px solid var(--color-borde); border-radius: var(--radio-md); background: var(--color-superficie); font: inherit; font-size: 14px; }
+.buscador:focus { outline: none; border-color: var(--color-marca-texto); box-shadow: var(--anillo-foco); }
+.segmentado { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--radio-md); background: #EEF1EC; }
+.segmentado button { height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #4A5850; cursor: pointer; }
+.segmentado button[aria-pressed="true"] { background: var(--color-superficie); color: var(--color-tinta); font-weight: 700; box-shadow: 0 1px 3px rgba(20, 35, 26, .12); }
+
+/* ---------- Errores de campos y diálogo de confirmación ---------- */
+.campo input[aria-invalid="true"] { border-color: var(--color-error); }
+.campo input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(209, 77, 118, .18); }
+.campo__error { font-size: 12.5px; font-weight: 600; color: var(--color-error-texto); }
+.dialogo__icono { width: 48px; height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.dialogo__icono--peligro { background: var(--color-error-suave); color: var(--color-error-texto); }
+.dialogo__icono--normal { background: var(--color-marca-suave); color: var(--color-exito); }
+.dialogo__mensaje { font-size: 14.5px; line-height: 1.55; color: var(--color-texto-suave); }

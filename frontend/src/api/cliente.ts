@@ -29,3 +29,8 @@ export function mensajeDeError(error: unknown, porDefecto = 'Ocurrió un error. 
   if (axios.isAxiosError(error)) return error.response?.data?.mensaje ?? porDefecto
   return porDefecto
 }
+
+export function erroresDeCampos(error: unknown): Record<string, string> {
+  if (axios.isAxiosError(error)) return error.response?.data?.errores ?? {}
+  return {}
+}

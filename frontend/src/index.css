@@ -3,6 +3,7 @@
 @import './estilos/componentes.css';
 @import './estilos/plantilla.css';
 @import './estilos/inicio-sesion.css';
+@import './estilos/paginas.css';
 
 * {
   box-sizing: border-box;
