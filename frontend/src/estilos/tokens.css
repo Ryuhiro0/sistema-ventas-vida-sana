@@ -1,0 +1,50 @@
+/* Tokens de diseño de Vida Sana: todos los colores, tamaños y sombras salen de aquí.
+   Si cambias un valor, cambia en toda la aplicación. */
+:root {
+  /* 60 %: neutros claros */
+  --color-fondo: #F5F7F3;
+  --color-superficie: #FFFFFF;
+  --color-superficie-suave: #FBFCFA;
+  --color-borde: #E1E6DE;
+  --color-linea: #EEF1EC;
+
+  /* 30 %: tinta verde oscura (textos y tarjeta principal) */
+  --color-tinta: #14231A;
+  --color-tinta-hover: #21362A;
+  --color-texto: #2A3A30;
+  --color-texto-suave: #5E6B63;
+  --color-texto-tenue: #8A958D;
+
+  /* 10 %: verde manzana (marca) */
+  --color-marca: #7DC242;
+  --color-marca-hover: #8BCB54;
+  --color-marca-suave: #EEF6E6;
+  --color-marca-texto: #3D7A1C;
+
+  /* Tríada: estados y gráficas */
+  --color-exito: #2F7A1E;
+  --color-exito-suave: #EEF6E6;
+  --color-info: #3B82C4;
+  --color-info-texto: #2C6BAE;
+  --color-info-suave: #EAF1F9;
+  --color-error: #D14D76;
+  --color-error-texto: #B8305B;
+  --color-error-suave: #FBEAF0;
+  --color-aviso: #E9B23A;
+  --color-aviso-texto: #7A5300;
+  --color-aviso-suave: #FDF3DC;
+
+  /* Tipografía */
+  --fuente: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Bordes redondeados */
+  --radio-sm: 10px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+  --radio-pildora: 999px;
+
+  /* Sombras */
+  --sombra-tarjeta: 0 1px 2px rgba(20, 35, 26, .04), 0 8px 24px -6px rgba(20, 35, 26, .07);
+  --sombra-boton: 0 1px 2px rgba(20, 35, 26, .05);
+  --anillo-foco: 0 0 0 4px rgba(125, 194, 66, .22);
+}
